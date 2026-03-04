@@ -1,0 +1,26 @@
+{
+  "name": "web-strix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "npm run test:api && npm run test:runner && npm run test:integration",
+    "test:api": "node tests/api/model-config.repo.check.ts",
+    "test:runner": "node tests/runner/batch3.runner.check.ts && node tests/runner/batch9.queue-report-lifecycle.check.ts",
+    "test:integration": "node tests/integration/batch4.jobs-api.check.ts && node tests/integration/batch8.security-observability.check.ts && node tests/integration/batch9.api-contract.check.ts && node tests/integration/batch10.stabilization.check.ts",
+    "check": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "next": "^15.5.12",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.3.3",
+    "@types/react": "19.2.14",
+    "typescript": "5.9.3"
+  }
+}
